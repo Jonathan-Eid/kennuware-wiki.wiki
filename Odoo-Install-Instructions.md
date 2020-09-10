@@ -24,3 +24,9 @@
 ### Run Server
 
 `python3 odoo-bin --addons-path=addons -d mydb`
+
+### Open in Browser
+ 
+Navigate to localhost:8069
+
+Sign in Email/Password: admin/admin
