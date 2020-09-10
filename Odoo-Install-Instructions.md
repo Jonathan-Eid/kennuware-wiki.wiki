@@ -8,9 +8,9 @@
 
 `sudo apt install postgresql postgresql-client`
 
-`sudo -u postgres createuser -s inventory`
+`sudo -u postgres createuser -s $USER`
 
-```createdb inventory```
+```createdb $USER```
 
 `sudo apt install python3-dev libxml2-dev libxslt1-dev libldap2-dev libsasl2-dev`
 
