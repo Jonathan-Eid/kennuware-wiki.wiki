@@ -1,1 +1,1 @@
-###[Java 11 and Maven Ubuntu Install](https://github.com/Jonathan-Eid/kennuware-wiki/wiki/Kennuware)
+###[Java 11 and Maven Ubuntu Install](https://github.com/Jonathan-Eid/kennuware-wiki/wiki/Java-11-and-Maven-Ubuntu-Install)
