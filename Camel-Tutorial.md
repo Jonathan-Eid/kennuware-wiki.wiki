@@ -323,7 +323,7 @@ public class OrderRouter extends RouteBuilder {
 ```
 
 
-### **Outcome**
+## **Outcome**
 
 When a user posts a new order to the server, they will get an SMS confirmation of that order:
 
