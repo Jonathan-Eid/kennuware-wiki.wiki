@@ -7,6 +7,9 @@
 
 ```
 git clone https://github.com/code-not-found/apache-camel.git
+```
+### This repo contains two projects, we will be using the apache-camel-rest project however.
+```
 cd apache-camel/apache-camel-rest
 ```
 
