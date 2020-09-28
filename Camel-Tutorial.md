@@ -175,7 +175,8 @@ The next block defines our GET method, which will retrieve and order by id and r
 
 
 
-What we will be changing is the .post() route block. Instead of just 
+What we will be changing is the .post() route block. Instead of just receiving a response and putting a new order into the database, we will
+also send out an SMS confirmation using twilio and Camel will be used to write that integration!
 
 
 
