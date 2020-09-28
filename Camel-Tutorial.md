@@ -45,3 +45,11 @@ cd apache-camel/apache-camel-rest
       <version>${apache-camel-version}</version>
     </dependency>
 ```
+
+Apache provides a camel-spring-boot-starter for the core Camel framework. Each additional component requires it's own additional import
+
+camel-servlet-starter will be used to start the REST API server
+
+camel-swagger-java-starter will define our REST methods
+
+camel-jackson-start will handle serialization/deserialization between JSON and POJO
