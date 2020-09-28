@@ -106,7 +106,7 @@ camel:
 
 ## Deep Dive
 
-### Let's take a look into the routes defined in __src/main/java/com/codenotfound/router/OrderRouter.java
+### Let's take a look into the routes defined in __src/main/java/com/codenotfound/router/OrderRouter.java_
 
 ```
 package com.codenotfound.router;
