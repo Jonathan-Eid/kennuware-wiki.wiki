@@ -170,6 +170,7 @@ Now bring your attention to the "rest(/orders)" route. This is where our rest co
 The preliminary block of the route defines the content type the requests and responses will use, JSON in this case.
 
 The next block defines our GET method, which will retrieve and order by id and respond back to the user
+
 ![](https://imgur.com/QbQEYEC)
 
 
