@@ -68,7 +68,28 @@ We will be adding Twilio integration so add the Camel component as a dependency 
 
 ### Set properties
 
-#### _src/main/resources/application.yml
+#### _src/main/resources/application.yml_
+
+```
+camel:
+  component:
+    servlet:
+      mapping:
+        context-path: /parts-inc/sales/api/*
+```
+
+The previous developer already configured the servlet component to define the route path for the REST API server.
+
+We need to define configuration for our Twilio component, on the same indent level as the servlet config, add: 
+
+```
+    twilio:
+      account-sid: <TWILIO SID>
+      username: <TWILIO USERNAME>
+      password: <TWILIO PASSWORD>
+```
+
+Your _application.yml_ file should now look like
 
 ```
 camel:
@@ -80,6 +101,8 @@ camel:
       account-sid: <TWILIO SID>
       username: <TWILIO USERNAME>
       password: <TWILIO PASSWORD>
-      
+
 ```
+
+
 
