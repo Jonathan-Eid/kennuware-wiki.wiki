@@ -65,3 +65,21 @@ We will be adding Twilio integration so add the Camel component as a dependency 
       <version>${apache-camel-version}</version>
   </dependency>
 ```
+
+### Set properties
+
+#### _src/main/resources/application.yml
+
+```
+camel:
+  component:
+    servlet:
+      mapping:
+        context-path: /parts-inc/sales/api/*
+    twilio:
+      account-sid: <TWILIO SID>
+      username: <TWILIO USERNAME>
+      password: <TWILIO PASSWORD>
+      
+```
+
