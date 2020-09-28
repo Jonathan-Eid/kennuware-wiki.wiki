@@ -53,3 +53,15 @@ camel-servlet-starter will be used to start the REST API server
 camel-swagger-java-starter will define our REST methods
 
 camel-jackson-start will handle serialization/deserialization between JSON and POJO
+
+### Add dependency
+
+We will be adding Twilio integration so add the Camel component as a dependency into the _pom.xml_
+
+```
+  <dependency>
+      <groupId>org.apache.camel</groupId>
+      <artifactId>camel-twilio-starter</artifactId>
+      <version>${apache-camel-version}</version>
+  </dependency>
+```
