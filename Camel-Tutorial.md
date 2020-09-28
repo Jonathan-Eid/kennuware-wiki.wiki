@@ -160,4 +160,18 @@ public class OrderRouter extends RouteBuilder {
         .to("bean:orderService?method=createOrder")
 ```
 
+Each Camel route class extends a RouteBuilder class that implements a configure method. The class is annotated by _@Component_ so Spring Boot can
+detect it and automagically add it to the context. 
+
+The beginning of the configure() method shows the servlet component being set to listen on port "8080" in the restConfiguration() route. 
+
+Now bring your attention to the "rest(/orders)" route. This is where our rest component is defining the entry into our Orders API. 
+
+The preliminary block of the route defines the content type the requests and responses will use, JSON in this case.
+
+The next block defines our GET method, which will retrieve and order by id and respond back to the user
+![](https://imgur.com/a/l7bFq83)
+
+
+
 
