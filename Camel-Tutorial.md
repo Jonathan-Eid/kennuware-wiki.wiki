@@ -179,4 +179,67 @@ What we will be changing is the .post() route block. Instead of just receiving a
 also send out an SMS confirmation using twilio and Camel will be used to write that integration!
 
 
+### Add new file at _src/main/java/com/codenotfound/router/TwilioRouter.java_
 
+```
+package com.codenotfound.router;
+
+import org.apache.camel.Exchange;
+import org.apache.camel.builder.RouteBuilder;
+import org.apache.camel.model.rest.RestBindingMode;
+import org.springframework.stereotype.Component;
+import com.twilio.type.PhoneNumber;
+
+
+@Component
+public class TwilioRouter extends RouteBuilder {
+
+  @Override
+  public void configure() throws Exception {
+    from("direct:twilio")
+        .setHeader("CamelTwilioTo", constant(new PhoneNumber("+13472766941")))
+        .setHeader("CamelTwilioFrom", constant( new PhoneNumber("+13392246398")))
+        .setHeader("CamelTwilioBody", simple("Hey, ${body.customer} your order for # ${body.id} has been processed"))
+        .to("twilio://message/creator");
+  }
+}
+```
+
+The .post() method will eventually get sent to the "direct:twilio" component where Camel will prepare a message to send out to Twilio. The ${body} is our Order object. 
+
+
+#### Go back to _OrderRouter.java_ and add  this to the end of the configure() method
+
+```
+        from("direct:processOrder")
+          .multicast()
+          .to("bean:orderService?method=createOrder")
+          .to("direct:twilio")
+        .end();
+```
+
+The multicast() implements the [Multicast EIP](https://camel.apache.org/components/latest/eips/multicast-eip.html) that will send the same message to different endpoints, in this case the new direct component we defined and the previous method that handles creating orders.
+
+#### Change the .to() on the .post() block code from:
+
+```
+        .post().type(Order.class).outType(String.class)
+        .description("Service to submit a new order")
+        .responseMessage().code(200).message("The created order id")
+        .endResponseMessage().responseMessage().code(400)
+        .message("Invalid input data").endResponseMessage()
+        .responseMessage().code(500).message("Server error")
+        .endResponseMessage()
+        .to("bean:orderService?method=createOrder")
+``` 
+to
+```
+        .post().type(Order.class).outType(String.class)
+        .description("Service to submit a new order")
+        .responseMessage().code(200).message("The created order id")
+        .endResponseMessage().responseMessage().code(400)
+        .message("Invalid input data").endResponseMessage()
+        .responseMessage().code(500).message("Server error")
+        .endResponseMessage()
+        .to("direct:processOrder")
+``` 
